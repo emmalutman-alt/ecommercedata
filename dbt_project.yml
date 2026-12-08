@@ -1,0 +1,17 @@
+name: 'ecommercedata'
+version: '1.0.0'
+config-version: 2
+
+profile: 'default'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+
+models:
+  ecommercedata:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+      

@@ -1,0 +1,14 @@
+packages:
+  - name: shopify
+    package: fivetran/shopify
+    version: 1.12.0
+  - name: fivetran_utils
+    package: fivetran/fivetran_utils
+    version: 0.4.14
+  - name: spark_utils
+    package: dbt-labs/spark_utils
+    version: 0.3.5
+  - name: dbt_utils
+    package: dbt-labs/dbt_utils
+    version: 1.4.2
+sha1_hash: 03e92ee0b483029062421e816cabd0cb6b596e7b

@@ -1,0 +1,42 @@
+
+version: 2
+
+sources:
+  - name: shopify2
+    description: Store 1 - Fivetran Shopify (GraphQL) connector
+    schema: shopify2
+    quoting:
+      identifier: true
+    tables:
+      - name: order
+      - name: customer
+      - name: shop
+
+  - name: hubspot2
+    description: HubSpot CRM - Fivetran connector
+    schema: hubspot2
+    tables:
+      - name: contact
+
+  - name: facebook_ads
+    description: Store 1 - Facebook Ads - Fivetran connector
+    schema: facebook_ads
+    tables:
+      - name: basic_ad
+      - name: ad_history
+      - name: campaign_history
+
+  - name: store2data
+    description: Store 2 - Shopify, Facebook Ads and Google Ads loaded from files
+    schema: store2data
+    tables:
+      - name: shopify_order
+      - name: shopify_customer
+      - name: shopify_shop
+      - name: shopify_order_url_tag
+      - name: shopify_transaction
+      - name: facebook_ads_basic_ad
+      - name: facebook_ads_ad_history
+      - name: facebook_ads_campaign_history
+      - name: google_ads_campaign_stats
+      - name: google_ads_campaign_history
