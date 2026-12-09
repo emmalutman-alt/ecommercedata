@@ -1,64 +1,51 @@
-with shops as (
-    select
-        'shopify'                       as store_key,
-        {{ to_id('id') }}                as shop_id,
-        name                             as shop_name,
-        myshopify_domain,
-        primary_domain_host              as domain,
-        currency_code                    as currency,
-        iana_timezone                    as timezone,
-        shop_address_country             as country,
-        created_at::timestamptz          as shop_created_at
-    from {{ source('shopify', 'shop') }}
-    where not coalesce(_fivetran_deleted, false)
-
-    {% if var('include_store2data', true) %}
-    union all
-
-    select
-        'store2data',
-        {{ to_id('id') }},
-        name,
-        myshopify_domain,
-        domain,
-        currency,
-        iana_timezone,
-        country,
-        {{ to_ts('created_at') }}
-    from {{ source('store2data', 'shopify_shop') }}
-    where not {{ to_bool('_fivetran_deleted') }}
-    {% endif %}
+with orders as (
+    select * from {{ ref('int_orders__unioned') }}
 ),
 
-metadata as (
+sequenced as (
     select
-        store_key::text                   as store_key,
-        nullif(store_name::text, '')      as store_name,
-        nullif(brand::text, '')           as brand,
-        nullif(region::text, '')          as region,
-        nullif(launch_date::text, '')::date as launch_date,
-        nullif(notes::text, '')           as notes
-    from {{ ref('store_metadata') }}
+        md5(store_key || ':' || order_id)              as order_key,
+        store_key,
+        order_id,
+        order_name,
+        customer_key,
+        customer_id,
+        email,
+        ordered_at,
+        ordered_at::date                               as order_date,
+        date_trunc('month', ordered_at)::date          as order_month,
+        cancelled_at,
+        cancelled_at is not null                       as is_cancelled,
+        currency,
+        gross_revenue,
+        subtotal,
+        discounts,
+        tax,
+        shipping,
+        coalesce(refunds, 0)                           as refunds,
+        gross_revenue - coalesce(refunds, 0)           as net_revenue,
+        financial_status,
+        source_name,
+        sales_channel,
+        landing_site,
+        referring_site,
+        utm_source,
+        utm_medium,
+        utm_campaign,
+        case when cancelled_at is null then
+            row_number() over (
+                partition by customer_key, (cancelled_at is null)
+                order by ordered_at, order_id
+            )
+        end                                            as customer_order_number,
+        min(ordered_at) filter (where cancelled_at is null)
+            over (partition by customer_key)           as customer_first_order_at,
+        max(ordered_at) filter (where cancelled_at is null)
+            over (partition by customer_key)           as customer_last_order_at
+    from orders
 )
 
 select
-    md5({{ norm_email('email') }}) as customer_key,
-    *            -- or the existing column list
-from orders      -- whatever the existing CTE is called
-    coalesce(s.store_key, m.store_key)          as store_key,
-    coalesce(m.store_name, s.shop_name)         as store_name,
-    s.shop_id,
-    s.shop_name,
-    s.myshopify_domain,
-    s.domain,
-    s.currency,
-    s.timezone,
-    s.country,
-    s.shop_created_at,
-    m.brand,
-    m.region,
-    m.launch_date,
-    m.notes
-from shops s
-full outer join metadata m on m.store_key = s.store_key
-
+    *,
+    customer_order_number = 1 as is_first_order
+from sequenced
