@@ -1,4 +1,3 @@
-```sql
 select
     {{ to_id('id') }}                                     as contact_id,
     {{ norm_email('property_email') }}                    as email,
@@ -25,5 +24,4 @@ select
 from {{ source('hubspot2', 'contact') }}
 where not coalesce(_fivetran_deleted, false)
   and not coalesce(is_deleted, false)
-```
 

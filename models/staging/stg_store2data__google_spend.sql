@@ -1,5 +1,3 @@
-```sql
--- Store 2 Google Ads spend by day and campaign. Columns match the other *__spend models.
 
 with campaigns as (
     select
@@ -25,4 +23,4 @@ select
 from {{ source('store2data', 'google_ads_campaign_stats') }} s
 left join campaigns c on c.campaign_id = {{ to_id('s.id') }} and c.rn = 1
 group by 1, 2, 3, 4, 5, 6, 7
-```
+

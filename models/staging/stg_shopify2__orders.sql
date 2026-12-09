@@ -1,7 +1,3 @@
-```sql
--- Store 1 orders (Fivetran Shopify GraphQL connector). Amounts are in shop currency.
--- Column list and order must match stg_store2data__orders so the two can be unioned.
-
 select
     'shopify2'                                          as store_key,
     {{ to_id('id') }}                                   as order_id,
@@ -29,5 +25,4 @@ select
 from {{ source('shopify2', 'order') }}
 where not coalesce(_fivetran_deleted, false)
   and not coalesce(test, false)
-```
 

@@ -1,7 +1,4 @@
-## `seeds/customer_overrides.csv`
-
-```csv
 email,first_name,last_name,customer_segment,region,is_excluded
 example@example.com,Example,Customer,VIP,US-West,false
-```
+
 

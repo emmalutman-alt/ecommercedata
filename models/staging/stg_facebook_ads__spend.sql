@@ -1,5 +1,3 @@
-```sql
--- Store 1 Facebook spend by day and campaign. Columns match the other *__spend models.
 
 with ads as (
     select
@@ -34,4 +32,3 @@ from {{ source('facebook_ads', 'basic_ad') }} b
 left join ads a       on a.ad_id = {{ to_id('b.ad_id') }} and a.rn = 1
 left join campaigns c on c.campaign_id = a.campaign_id and c.rn = 1
 group by 1, 2, 3, 4, 5, 6, 7
-```

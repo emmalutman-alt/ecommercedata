@@ -1,6 +1,3 @@
-``sql
--- Store 2 orders (Shopify REST format, loaded from files).
--- Column list and order must match stg_shopify2__orders so the two can be unioned.
 
 with orders as (
     select *
@@ -56,4 +53,3 @@ select
 from orders o
 left join url_tags u on u.order_id = {{ to_id('o.id') }}
 left join refunds r  on r.order_id = {{ to_id('o.id') }}
-```

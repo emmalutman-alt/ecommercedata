@@ -1,5 +1,3 @@
-```csv
 store_key,store_name,brand,region,launch_date,notes
 shopify2,Store 1,,,,Fivetran Shopify connector
 store2data,Store 2,,,,Loaded from files
-```

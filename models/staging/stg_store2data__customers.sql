@@ -1,5 +1,3 @@
-```sql
--- Store 2 customers. Column order matches stg_shopify2__customers.
 
 select
     'store2data'                  as store_key,
@@ -12,5 +10,5 @@ select
     email_marketing_consent_state as email_marketing_state,
     state                         as account_state
 from {{ source('store2data', 'shopify_customer') }}
-```
+
 
