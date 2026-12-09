@@ -1,7 +1,7 @@
 
 with shops as (
     select
-        'shopify2'                       as store_key,
+        'shopify'                       as store_key,
         {{ to_id('id') }}                as shop_id,
         name                             as shop_name,
         myshopify_domain,
@@ -10,7 +10,7 @@ with shops as (
         iana_timezone                    as timezone,
         shop_address_country             as country,
         created_at::timestamptz          as shop_created_at
-    from {{ source('shopify2', 'shop') }}
+    from {{ source('shopify', 'shop') }}
     where not coalesce(_fivetran_deleted, false)
 
     {% if var('include_store2data', true) %}
