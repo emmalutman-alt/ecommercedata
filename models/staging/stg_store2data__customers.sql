@@ -1,4 +1,3 @@
-
 select
     'store2data'                  as store_key,
     {{ to_id('id') }}             as customer_id,

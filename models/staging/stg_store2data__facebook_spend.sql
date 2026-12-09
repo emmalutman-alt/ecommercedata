@@ -1,4 +1,3 @@
-
 with ads as (
     select
         {{ to_id('id') }}          as ad_id,

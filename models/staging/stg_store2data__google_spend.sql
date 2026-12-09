@@ -1,4 +1,3 @@
-
 with campaigns as (
     select
         {{ to_id('id') }} as campaign_id,

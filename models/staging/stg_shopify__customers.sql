@@ -1,5 +1,5 @@
 select
-    'shopify2'                    as store_key,
+    'shopify'                    as store_key,
     {{ to_id('id') }}             as customer_id,
     {{ norm_email('email') }}     as email,
     first_name,
@@ -8,5 +8,5 @@ select
     created_at::timestamptz       as customer_created_at,
     email_marketing_consent_state as email_marketing_state,
     state                         as account_state
-from {{ source('shopify2', 'customer') }}
+from {{ source('shopify', 'customer') }}
 where not coalesce(_fivetran_deleted, false)

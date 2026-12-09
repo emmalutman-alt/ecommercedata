@@ -1,5 +1,5 @@
 select
-    'shopify2'                                          as store_key,
+    'shopify'                                          as store_key,
     {{ to_id('id') }}                                   as order_id,
     name                                                as order_name,
     {{ to_id('customer_id') }}                          as customer_id,
@@ -22,7 +22,7 @@ select
     null::text                                          as utm_source,
     null::text                                          as utm_medium,
     null::text                                          as utm_campaign
-from {{ source('shopify2', 'order') }}
+from {{ source('shopify', 'order') }}
 where not coalesce(_fivetran_deleted, false)
   and not coalesce(test, false)
 

@@ -21,7 +21,7 @@ select
     {{ to_ts('property_hs_v_2_date_entered_lead') }}      as became_lead_at,
     {{ to_ts('property_hs_v_2_date_entered_customer') }}  as became_customer_at,
     property_hs_object_source_label                       as record_source
-from {{ source('hubspot2', 'contact') }}
+from {{ source('hubspot', 'contact') }}
 where not coalesce(_fivetran_deleted, false)
   and not coalesce(is_deleted, false)
 

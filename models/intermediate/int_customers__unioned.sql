@@ -1,4 +1,3 @@
-
 with customers as (
     select * from {{ ref('stg_shopify__customers') }}
     {% if var('include_store2data', true) %}

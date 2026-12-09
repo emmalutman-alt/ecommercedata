@@ -1,4 +1,3 @@
-
 with orders as (
     select *
     from {{ source('store2data', 'shopify_order') }}

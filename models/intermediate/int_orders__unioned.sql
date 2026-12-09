@@ -1,4 +1,3 @@
-
 with orders as (
     select * from {{ ref('stg_shopify__orders') }}
     {% if var('include_store2data', true) %}
@@ -48,19 +47,3 @@ select
     utm_medium,
     utm_campaign
 from joined
-```
-
-```sql
--- Ad spend by day, store, platform and campaign.
--- Note: Store 1 Google Ads (the googleadsdata schema) is not included yet;
--- add its staging model here once its table names are confirmed.
-
-with spend as (
-    select * from {{ ref('stg_facebook_ads__spend') }}
-    {% if var('include_store2data', true) %}
-    union all
-    select * from {{ ref('stg_store2data__facebook_spend') }}
-    union all
-    select * from {{ ref('stg_store2data__google_spend') }}
-    {% endif %}
-)
