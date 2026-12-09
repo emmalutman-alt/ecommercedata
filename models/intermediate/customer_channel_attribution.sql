@@ -10,7 +10,7 @@ contacts as (
     select
         {{ customer_key('email', "'hubspot'", 'contact_id') }} as customer_key,
         *
-    from {{ ref('stg_hubspot2__contacts') }}
+    from {{ ref('stg_hubspot__contacts') }}
 ),
 
 touches as (
