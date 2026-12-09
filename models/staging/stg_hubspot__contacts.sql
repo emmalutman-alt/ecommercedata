@@ -3,7 +3,7 @@ select
     {{ norm_email('property_email') }}                    as email,
     property_firstname                                    as first_name,
     property_lastname                                     as last_name,
-    property_phone                                        as phone,
+    property_phone                                        as phone:bigint::text as phone,
     property_company                                      as company,
     property_jobtitle                                     as job_title,
     property_city                                         as city,
