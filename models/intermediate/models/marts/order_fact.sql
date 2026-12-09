@@ -1,6 +1,5 @@
 with shops as (
     select
- md5({{ norm_email('email') }}) as customer_key,
         'shopify'                       as store_key,
         {{ to_id('id') }}                as shop_id,
         name                             as shop_name,
@@ -43,6 +42,9 @@ metadata as (
 )
 
 select
+    md5({{ norm_email('email') }}) as customer_key,
+    *            -- or the existing column list
+from orders      -- whatever the existing CTE is called
     coalesce(s.store_key, m.store_key)          as store_key,
     coalesce(m.store_name, s.shop_name)         as store_name,
     s.shop_id,
