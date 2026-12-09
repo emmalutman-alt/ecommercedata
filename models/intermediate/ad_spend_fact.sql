@@ -1,11 +1,33 @@
-
 with spend as (
-    select * from {{ ref('stg_facebook_ads__spend') }}
+
+    select
+        spend_date, store_key, platform, channel, account_id, campaign_id, campaign_name,
+        spend, impressions, clicks, conversions, conversions_value
+    from {{ ref('stg_facebook_ads__spend') }}
+
+    union all
+
+    select
+        spend_date, store_key, platform, channel, account_id, campaign_id, campaign_name,
+        spend, impressions, clicks, conversions, conversions_value
+    from {{ ref('stg_google_ads__spend') }}
+
     {% if var('include_store2data', true) %}
+
     union all
-    select * from {{ ref('stg_store2data__facebook_spend') }}
+
+    select
+        spend_date, store_key, platform, channel, account_id, campaign_id, campaign_name,
+        spend, impressions, clicks, conversions, conversions_value
+    from {{ ref('stg_store2data__facebook_spend') }}
+
     union all
-    select * from {{ ref('stg_store2data__google_spend') }}
+
+    select
+        spend_date, store_key, platform, channel, account_id, campaign_id, campaign_name,
+        spend, impressions, clicks, conversions, conversions_value
+    from {{ ref('stg_store2data__google_spend') }}
+
     {% endif %}
 )
 

@@ -14,4 +14,21 @@ models:
       +materialized: view
     intermediate:
       +materialized: view
-      
+
+seeds:
+  ecommercedata:
+    google_ads__campaign_stats:
+      +column_types:
+        id: bigint
+        customer_id: bigint
+        date: date
+        cost_micros: bigint
+        clicks: integer
+        impressions: integer
+        conversions: numeric
+        conversions_value: numeric
+    google_ads__campaign_history:
+      +column_types:
+        id: bigint
+        name: text
+        tracking_url_template: text
