@@ -1,5 +1,6 @@
 with shops as (
-    selectmd5({{ norm_email('email') }}) as customer_key
+    select
+ md5({{ norm_email('email') }}) as customer_key,
         'shopify'                       as store_key,
         {{ to_id('id') }}                as shop_id,
         name                             as shop_name,
