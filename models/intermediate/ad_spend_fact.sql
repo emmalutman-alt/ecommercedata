@@ -1,7 +1,3 @@
-```sql
--- Ad spend by day, store, platform and campaign.
--- Note: Store 1 Google Ads (the googleadsdata schema) is not included yet;
--- add its staging model here once its table names are confirmed.
 
 with spend as (
     select * from {{ ref('stg_facebook_ads__spend') }}
@@ -32,4 +28,3 @@ select
     1000 * coalesce(spend, 0) / nullif(impressions, 0)    as cpm
 from spend
 where spend_date is not null
-```

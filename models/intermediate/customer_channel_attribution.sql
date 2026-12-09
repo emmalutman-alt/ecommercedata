@@ -1,12 +1,3 @@
-``sql
--- One row per customer: first-touch, last-touch and assisted channels leading
--- up to their first purchase (or all touches so far, if they haven't bought).
---
--- Touches come from:
---   * HubSpot original source (when the contact was first seen)
---   * HubSpot latest source
---   * Shopify orders that carry UTMs / referrer / landing page (Store 2 only;
---     the Store 1 GraphQL connector doesn't expose these fields)
 
 with first_orders as (
     select customer_key, min(ordered_at) as first_order_at
@@ -116,4 +107,3 @@ select
     coalesce(s.distinct_channel_count, 0)           as distinct_channel_count
 from {{ ref('customer_dim') }} c
 left join summary s on s.customer_key = c.customer_key
-```

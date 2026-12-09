@@ -1,6 +1,3 @@
-```sql
--- One row per store. Shop details come from Shopify; anything in the
--- store_metadata seed (name, brand, region, launch date, notes) is layered on top.
 
 with shops as (
     select

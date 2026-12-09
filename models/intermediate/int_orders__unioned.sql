@@ -1,6 +1,3 @@
-```sql
--- All orders from both stores. Fills a missing order email from the customer record,
--- then assigns the same customer_key used everywhere else.
 
 with orders as (
     select * from {{ ref('stg_shopify2__orders') }}

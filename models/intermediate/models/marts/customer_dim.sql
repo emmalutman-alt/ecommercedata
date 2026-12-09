@@ -1,6 +1,3 @@
-``sql
--- One row per person, unified across Shopify (both stores) and HubSpot by email.
--- Values from the customer_overrides seed win over Shopify, which wins over HubSpot.
 
 with shopify as (
     select
@@ -110,5 +107,4 @@ left join shopify sh   on sh.customer_key = s.customer_key
 left join hubspot hs   on hs.customer_key = s.customer_key
 left join orders o     on o.customer_key = s.customer_key
 left join overrides ov on ov.customer_key = s.customer_key
-```
 

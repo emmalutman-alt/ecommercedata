@@ -1,5 +1,3 @@
-```sql
--- One row per HubSpot contact: lifecycle stage, source, and whether/when they bought.
 
 with contacts as (
     select

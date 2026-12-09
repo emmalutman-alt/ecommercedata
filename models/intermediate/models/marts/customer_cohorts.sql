@@ -1,6 +1,3 @@
-```sql
--- Retention and LTV by acquisition month, first-touch channel and first-purchase store.
--- One row per cohort x months-since-first-purchase (month 0 = acquisition month).
 
 with first_purchase as (
     select
@@ -70,5 +67,4 @@ join cohort_sizes s
   on s.cohort_month = a.cohort_month
  and s.acquisition_channel is not distinct from a.acquisition_channel
  and s.acquisition_store_key = a.acquisition_store_key
-```
 
