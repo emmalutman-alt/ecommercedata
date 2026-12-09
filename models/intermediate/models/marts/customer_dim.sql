@@ -1,4 +1,3 @@
-
 with shopify as (
     select
         customer_key,
@@ -23,7 +22,7 @@ hubspot as (
         select
             {{ customer_key('email', "'hubspot'", 'contact_id') }} as customer_key,
             *
-        from {{ ref('stg_hubspot__contacts') }}
+        from {{ ref('stg_hubspot2__contacts') }}
     ) c
     order by customer_key, created_at asc nulls last
 ),
@@ -107,4 +106,3 @@ left join shopify sh   on sh.customer_key = s.customer_key
 left join hubspot hs   on hs.customer_key = s.customer_key
 left join orders o     on o.customer_key = s.customer_key
 left join overrides ov on ov.customer_key = s.customer_key
-

@@ -1,4 +1,3 @@
-
 with contacts as (
     select
         {{ customer_key('email', "'hubspot'", 'contact_id') }} as customer_key,
@@ -46,4 +45,3 @@ select
                                                       as days_from_contact_to_first_order
 from contacts c
 left join purchases p on p.customer_key = c.customer_key
-```
