@@ -1,6 +1,4 @@
 with stats as (
-
-    -- one row per campaign per day (the raw file splits each day by device and network)
     select
         customer_id,
         id                              as campaign_id,
@@ -10,7 +8,7 @@ with stats as (
         sum(clicks)                     as clicks,
         sum(conversions)                as conversions,
         sum(conversions_value)          as conversions_value
-    from {{ ref('google_ads__campaign_stats') }}
+    from {{ ref('google_ads_campaign_stats') }}
     group by 1, 2, 3
 
 ),
@@ -21,7 +19,7 @@ campaigns as (
     select
         id   as campaign_id,
         name as campaign_name
-    from {{ ref('google_ads__campaign_history') }}
+    from {{ ref('google_ads_campaign_history') }}
     where _fivetran_active
 
 )
