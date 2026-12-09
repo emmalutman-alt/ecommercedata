@@ -1,4 +1,3 @@
-
 with first_orders as (
     select customer_key, min(ordered_at) as first_order_at
     from {{ ref('order_fact') }}
@@ -8,7 +7,7 @@ with first_orders as (
 
 contacts as (
     select
-        {{ customer_key('email', 'hubspot', 'contact_id') }} as customer_key,
+        {{ customer_key('email', "'hubspot'", 'contact_id') }} as customer_key,
         *
     from {{ ref('stg_hubspot__contacts') }}
 ),
