@@ -1,6 +1,6 @@
 
 with customers as (
-    select * from {{ ref('stg_shopify2__customers') }}
+    select * from {{ ref('stg_shopify__customers') }}
     {% if var('include_store2data', true) %}
     union all
     select * from {{ ref('stg_store2data__customers') }}
