@@ -2,21 +2,6 @@
 version: 2
 
 sources:
-  - name: shopify2
-    description: Store 1 - Fivetran Shopify (GraphQL) connector
-    schema: shopify2
-    quoting:
-      identifier: true
-    tables:
-      - name: order
-      - name: customer
-      - name: shop
-
-  - name: hubspot2
-    description: HubSpot CRM - Fivetran connector
-    schema: hubspot2
-    tables:
-      - name: contact
 
   - name: facebook_ads
     description: Store 1 - Facebook Ads - Fivetran connector
@@ -40,3 +25,8 @@ sources:
       - name: facebook_ads_campaign_history
       - name: google_ads_campaign_stats
       - name: google_ads_campaign_history
+
+  - name: hubspot          # must match the first argument in source()
+    schema: hubspot        # the real Postgres schema the table is in
+    tables:
+      - name: contact      # must match the second argument in source()
