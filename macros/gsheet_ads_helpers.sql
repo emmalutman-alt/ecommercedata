@@ -114,3 +114,20 @@ where row_rank = 1
     ad_group_id, ad_group_name, ad_id, ad_name,
     clicks, impressions, spend, conversions, conversions_value
 {%- endmacro %}
+
+
+{#
+  Row order used for de-duplication ("keep the row furthest down the sheet").
+  Uses _row (Google Sheets connector) or _line (file upload connector) when the
+  table has one; otherwise falls back to a generated row number.
+#}
+{% macro gsheet_ads_row_order(relation) -%}
+    {%- set cols = [] -%}
+    {%- if execute -%}
+        {%- set cols = adapter.get_columns_in_relation(relation) | map(attribute='name') | map('lower') | list -%}
+    {%- endif -%}
+    {%- if '_row' in cols -%}_row
+    {%- elif '_line' in cols -%}_line
+    {%- else -%}row_number() over ()
+    {%- endif -%}
+{%- endmacro %}

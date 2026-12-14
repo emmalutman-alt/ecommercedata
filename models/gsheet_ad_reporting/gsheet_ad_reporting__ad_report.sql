@@ -1,3 +1,5 @@
+{{ config(materialized='table') }}
+
 -- Daily performance by ad across all platforms.
 -- Mirrors ad_reporting__ad_report. Rows from uploads without an ad level
 -- are left out.

@@ -1,3 +1,5 @@
+{{ config(materialized='table') }}
+
 -- Daily performance by ad group (Meta: ad set) across all platforms.
 -- Mirrors ad_reporting__ad_group_report. Rows from campaign-level uploads
 -- (no ad group) are left out.

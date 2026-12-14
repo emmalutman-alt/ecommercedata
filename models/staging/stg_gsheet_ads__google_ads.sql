@@ -35,7 +35,7 @@ mapped as (
         cost                as raw_spend,            -- "Cost"
         conversions         as raw_conversions,
         conv_value          as raw_conversions_value, -- "Conv. value"
-        _row
+        {{ gsheet_ads_row_order(source('gsheet_google_ads', 'google_ads')) }} as _row
     from source
 ),
 

@@ -1,3 +1,5 @@
+{{ config(materialized='table') }}
+
 -- Daily performance by account across all platforms.
 -- Mirrors ad_reporting__account_report.
 

@@ -1,5 +1,8 @@
 version: 2
 
+# Where each platform's ad data lands. Override schema/table with the vars
+# in dbt_project.yml (gsheet_ads__<platform>_schema / _table).
+
 sources:
   - name: gsheet_tiktok_ads
     schema: "{{ var('gsheet_ads__tiktok_ads_schema', 'tiktokads') }}"

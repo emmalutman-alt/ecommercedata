@@ -36,7 +36,7 @@ mapped as (
         amount_spent_usd            as raw_spend,            -- "Amount spent (USD)"
         purchases                   as raw_conversions,
         purchases_conversion_value  as raw_conversions_value,
-        _row
+        {{ gsheet_ads_row_order(source('gsheet_facebook_ads', 'facebook_ads')) }} as _row
     from source
 ),
 

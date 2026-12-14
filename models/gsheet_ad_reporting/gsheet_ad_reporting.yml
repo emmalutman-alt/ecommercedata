@@ -5,47 +5,58 @@ models:
     description: All enabled platforms stacked at the lowest uploaded grain.
     columns:
       - name: date_day
-        tests: [not_null]
+        data_tests: [not_null]
       - name: platform
-        tests:
+        data_tests:
           - not_null
           - accepted_values:
-              values: ['amazon_ads', 'facebook_ads', 'google_ads', 'tiktok_ads']
+              arguments:
+                values: ['amazon_ads', 'facebook_ads', 'google_ads', 'tiktok_ads']
 
   - name: gsheet_ad_reporting__account_report
-    description: Daily spend, clicks, impressions and conversions by account across platforms. Same columns as ad_reporting__account_report.
-    tests:
+    description: Daily performance by account across platforms. Same columns as ad_reporting__account_report.
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns: [source_relation, date_day, platform, account_id]
-    columns: &metric_columns
+          arguments:
+            combination_of_columns: [source_relation, date_day, platform, account_id]
+    columns:
       - name: date_day
-        tests: [not_null]
+        data_tests: [not_null]
       - name: platform
-        tests: [not_null]
-      - name: spend
-        description: Amount spent in the account currency.
-      - name: conversions
-        description: Conversions as defined by the mapped export column for each platform.
-      - name: conversions_value
-        description: Revenue attributed to conversions by the platform.
+        data_tests: [not_null]
 
   - name: gsheet_ad_reporting__campaign_report
     description: Daily performance by campaign across platforms. Same columns as ad_reporting__campaign_report.
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns: [source_relation, date_day, platform, account_id, campaign_id]
-    columns: *metric_columns
+          arguments:
+            combination_of_columns: [source_relation, date_day, platform, account_id, campaign_id]
+    columns:
+      - name: date_day
+        data_tests: [not_null]
+      - name: platform
+        data_tests: [not_null]
 
   - name: gsheet_ad_reporting__ad_group_report
     description: Daily performance by ad group (Meta ad set) across platforms. Same columns as ad_reporting__ad_group_report.
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns: [source_relation, date_day, platform, account_id, campaign_id, ad_group_id]
-    columns: *metric_columns
+          arguments:
+            combination_of_columns: [source_relation, date_day, platform, account_id, campaign_id, ad_group_id]
+    columns:
+      - name: date_day
+        data_tests: [not_null]
+      - name: platform
+        data_tests: [not_null]
 
   - name: gsheet_ad_reporting__ad_report
     description: Daily performance by ad across platforms. Same columns as ad_reporting__ad_report.
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns: [source_relation, date_day, platform, account_id, campaign_id, ad_group_id, ad_id]
-    columns: *metric_columns
+          arguments:
+            combination_of_columns: [source_relation, date_day, platform, account_id, campaign_id, ad_group_id, ad_id]
+    columns:
+      - name: date_day
+        data_tests: [not_null]
+      - name: platform
+        data_tests: [not_null]

@@ -38,7 +38,7 @@ mapped as (
         spend                                                  as raw_spend,
         _7_day_total_orders                                    as raw_conversions,       -- "7 Day Total Orders (#)"
         _7_day_total_sales                                     as raw_conversions_value, -- "7 Day Total Sales"
-        _row
+        {{ gsheet_ads_row_order(source('gsheet_amazon_ads', 'amazon_ads')) }} as _row
     from source
 ),
 

@@ -32,7 +32,7 @@ mapped as (
         cost                        as raw_spend,
         conversions                 as raw_conversions,
         total_purchase_value        as raw_conversions_value,
-        _row
+        {{ gsheet_ads_row_order(source('gsheet_tiktok_ads', 'tiktok_ads')) }} as _row
     from source
 ),
 
