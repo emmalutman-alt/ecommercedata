@@ -4,7 +4,7 @@
 */
 
 {%- set platforms = [] -%}
-{%- for p in ['amazon_ads', 'facebook_ads', 'google_ads', 'tiktok_ads'] -%}
+{%- for p in ['amazon_ads', 'facebook_ads', 'google_ads', 'microsoft_ads', 'tiktok_ads'] -%}
     {%- if var('gsheet_ads__' ~ p ~ '_enabled', true) -%}
         {%- do platforms.append(p) -%}
     {%- endif -%}

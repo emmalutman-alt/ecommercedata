@@ -11,7 +11,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['amazon_ads', 'facebook_ads', 'google_ads', 'tiktok_ads']
+                values: ['amazon_ads', 'facebook_ads', 'google_ads', 'microsoft_ads', 'tiktok_ads']
 
   - name: gsheet_ad_reporting__account_report
     description: Daily performance by account across platforms. Same columns as ad_reporting__account_report.

@@ -16,6 +16,12 @@ sources:
       - name: amazon_ads
         identifier: "{{ var('gsheet_ads__amazon_ads_table', 'amazon_ads') }}"
 
+  - name: gsheet_microsoft_ads
+    schema: "{{ var('gsheet_ads__microsoft_ads_schema', 'microsoftads') }}"
+    tables:
+      - name: microsoft_ads
+        identifier: "{{ var('gsheet_ads__microsoft_ads_table', 'microsoft_ads') }}"
+
   - name: gsheet_google_ads
     schema: "{{ var('gsheet_ads__google_ads_schema', 'googleadsdata') }}"
     tables:
