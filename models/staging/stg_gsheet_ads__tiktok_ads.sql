@@ -31,8 +31,8 @@ mapped as (
         impressions                 as raw_impressions,
         cost                        as raw_spend,
         conversions                 as raw_conversions,
-        total_purchase_value        as raw_conversions_value,
-        _row
+              total_purchase_value        as raw_conversions_value,
+        row_number() over ()        as _row
     from source
 ),
 

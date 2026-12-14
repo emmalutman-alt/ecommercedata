@@ -1,3 +1,14 @@
+vars:
+  gsheet_ads__tiktok_ads_schema: tiktokads
+  gsheet_ads__tiktok_ads_table: tiktok_ads
+  gsheet_ads__amazon_ads_enabled: false
+  gsheet_ads__google_ads_enabled: false
+  gsheet_ads__facebook_ads_enabled: false
+  gsheet_ads__amazon_ads_account_id: 'amazon_ads_account'
+  gsheet_ads__amazon_ads_account_name: 'Amazon Ads'
+  gsheet_ads__deduplicate: true
+
+
 name: 'ecommercedata'
 version: '1.0.0'
 config-version: 2
@@ -32,3 +43,4 @@ seeds:
         id: bigint
         name: text
         tracking_url_template: text
+

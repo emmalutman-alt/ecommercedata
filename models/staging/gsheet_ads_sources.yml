@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: gsheet_tiktok_ads
+    schema: "{{ var('gsheet_ads__tiktok_ads_schema', 'tiktokads') }}"
+    tables:
+      - name: tiktok_ads
+        identifier: "{{ var('gsheet_ads__tiktok_ads_table', 'tiktok_ads') }}"
+
+  - name: gsheet_amazon_ads
+    schema: "{{ var('gsheet_ads__amazon_ads_schema', 'amazonads') }}"
+    tables:
+      - name: amazon_ads
+        identifier: "{{ var('gsheet_ads__amazon_ads_table', 'amazon_ads') }}"
+
+  - name: gsheet_google_ads
+    schema: "{{ var('gsheet_ads__google_ads_schema', 'googleadsdata') }}"
+    tables:
+      - name: google_ads
+        identifier: "{{ var('gsheet_ads__google_ads_table', 'google_ads') }}"
+
+  - name: gsheet_facebook_ads
+    schema: "{{ var('gsheet_ads__facebook_ads_schema', 'facebook_ads') }}"
+    tables:
+      - name: facebook_ads
+        identifier: "{{ var('gsheet_ads__facebook_ads_table', 'facebook_ads') }}"
