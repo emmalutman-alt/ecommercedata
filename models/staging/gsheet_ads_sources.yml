@@ -1,0 +1,35 @@
+version: 2
+
+# Where each platform's ad data lands. Override schema/table with the vars
+# in dbt_project.yml (gsheet_ads__<platform>_schema / _table).
+
+sources:
+  - name: gsheet_tiktok_ads
+    schema: "{{ var('gsheet_ads__tiktok_ads_schema', 'tiktokads') }}"
+    tables:
+      - name: tiktok_ads
+        identifier: "{{ var('gsheet_ads__tiktok_ads_table', 'tiktok_ads') }}"
+
+  - name: gsheet_amazon_ads
+    schema: "{{ var('gsheet_ads__amazon_ads_schema', 'amazonads') }}"
+    tables:
+      - name: amazon_ads
+        identifier: "{{ var('gsheet_ads__amazon_ads_table', 'amazon_ads') }}"
+
+  - name: gsheet_microsoft_ads
+    schema: "{{ var('gsheet_ads__microsoft_ads_schema', 'microsoftads') }}"
+    tables:
+      - name: microsoft_ads
+        identifier: "{{ var('gsheet_ads__microsoft_ads_table', 'microsoft_ads') }}"
+
+  - name: gsheet_google_ads
+    schema: "{{ var('gsheet_ads__google_ads_schema', 'googleadsdata') }}"
+    tables:
+      - name: google_ads
+        identifier: "{{ var('gsheet_ads__google_ads_table', 'google_ads') }}"
+
+  - name: gsheet_facebook_ads
+    schema: "{{ var('gsheet_ads__facebook_ads_schema', 'facebook_ads') }}"
+    tables:
+      - name: facebook_ads
+        identifier: "{{ var('gsheet_ads__facebook_ads_table', 'facebook_ads') }}"
