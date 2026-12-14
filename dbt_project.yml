@@ -1,12 +1,17 @@
 vars:
   gsheet_ads__tiktok_ads_schema: tiktokads
   gsheet_ads__tiktok_ads_table: tiktok_ads
-  gsheet_ads__amazon_ads_enabled: false
+  gsheet_ads__amazon_ads_schema: amazonads
+  gsheet_ads__amazon_ads_table: amazon_ads
+  gsheet_ads__amazon_ads_enabled: true
   gsheet_ads__google_ads_enabled: false
   gsheet_ads__facebook_ads_enabled: false
   gsheet_ads__amazon_ads_account_id: 'amazon_ads_account'
   gsheet_ads__amazon_ads_account_name: 'Amazon Ads'
   gsheet_ads__deduplicate: true
+  # Which store ad_spend_fact assigns TikTok / Amazon spend to (sheet uploads carry no store)
+  ad_spend__tiktok_ads_store_key: shopify2
+  ad_spend__amazon_ads_store_key: shopify2
 
 
 name: 'ecommercedata'
