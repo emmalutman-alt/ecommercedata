@@ -11,6 +11,17 @@ sources:
       - name: ad_history
       - name: campaign_history
 
+  # Own source for the Shopify GraphQL tables. The fivetran/shopify package defines a source
+  # named 'shopify' too, but with shopify_api: graphql it disables that one, so these
+  # models read from this separate source instead.
+  - name: shopify_raw
+    description: Store 1 - Shopify - Fivetran GraphQL connector
+    schema: shopify
+    tables:
+      - name: shop
+      - name: order
+      - name: customer
+
   - name: store2data
     description: Store 2 - Shopify, Facebook Ads and Google Ads loaded from files
     schema: store2
