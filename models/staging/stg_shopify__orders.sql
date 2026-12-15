@@ -22,7 +22,7 @@ select
     null::text                                          as utm_source,
     null::text                                          as utm_medium,
     null::text                                          as utm_campaign
-from {{ source('shopify', 'order') }}
+from {{ source('shopify_raw', 'order') }}
 where not coalesce(_fivetran_deleted, false)
   and not coalesce(test, false)
 
