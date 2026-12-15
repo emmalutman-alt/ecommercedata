@@ -9,10 +9,10 @@ vars:
   gsheet_ads__microsoft_ads_enabled: true
   gsheet_ads__google_ads_schema: googleadsdata
   gsheet_ads__google_ads_table: google_ads
-  gsheet_ads__google_ads_enabled: true
+  gsheet_ads__google_ads_enabled: false  # no google_ads sheet table; Google spend comes from stg_google_ads__spend
   gsheet_ads__facebook_ads_schema: facebookads
   gsheet_ads__facebook_ads_table: facebook_ads
-  gsheet_ads__facebook_ads_enabled: true
+  gsheet_ads__facebook_ads_enabled: false  # no facebook_ads sheet table; Facebook spend comes from stg_facebook_ads__spend
   gsheet_ads__amazon_ads_account_id: 'amazon_ads_account'
   gsheet_ads__amazon_ads_account_name: 'Amazon Ads'
   gsheet_ads__deduplicate: true

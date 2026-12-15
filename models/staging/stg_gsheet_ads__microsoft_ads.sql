@@ -31,9 +31,9 @@ mapped as (
         ad_id               as raw_ad_id,
         ad_title            as raw_ad_name,          -- "Ad title"
         clicks              as raw_clicks,
-        impr                as raw_impressions,      -- "Impr."
+        impr_               as raw_impressions,      -- "Impr."
         spend               as raw_spend,
-        conv                as raw_conversions,      -- "Conv."
+        conv_               as raw_conversions,      -- "Conv."
         revenue             as raw_conversions_value,
         {{ gsheet_ads_row_order(source('gsheet_microsoft_ads', 'microsoft_ads')) }} as _row
     from source
