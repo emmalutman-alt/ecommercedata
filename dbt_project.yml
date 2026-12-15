@@ -19,6 +19,10 @@ vars:
   # Facebook action types counted as purchases (conversions) and purchase revenue (conversions_value).
   # offsite_conversion.fb_pixel_purchase = Meta Pixel purchases. Don't also add 'purchase': it double-counts.
   facebook_ads__purchase_action_types: ['offsite_conversion.fb_pixel_purchase']
+  # tests/assert_every_ad_platform_is_current.sql: every platform must appear in ad_spend_fact,
+  # no more than this many days behind the newest one.
+  ad_spend__expected_platforms: ['Facebook Ads', 'Google Ads', 'TikTok Ads', 'Amazon Ads', 'Microsoft Ads']
+  ad_spend__max_days_behind: 3
   # store_key ad_spend_fact assigns to each sheet-upload platform (sheet uploads carry no store); matches the source schema name
   ad_spend__tiktok_ads_store_key: tiktokads
   ad_spend__amazon_ads_store_key: amazonads
@@ -42,21 +46,4 @@ models:
     intermediate:
       +materialized: view
 
-seeds:
-  ecommercedata:
-    google_ads__campaign_stats:
-      +column_types:
-        id: bigint
-        customer_id: bigint
-        date: date
-        cost_micros: bigint
-        clicks: integer
-        impressions: integer
-        conversions: numeric
-        conversions_value: numeric
-    google_ads__campaign_history:
-      +column_types:
-        id: bigint
-        name: text
-        tracking_url_template: text
 

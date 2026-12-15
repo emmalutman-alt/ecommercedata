@@ -8,7 +8,15 @@ sources:
     schema: facebookads
     tables:
       - name: basic_ad
+        loaded_at_field: _fivetran_synced
+        freshness:                      # `dbt source freshness` warns after 1 day, errors after 2
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 48, period: hour}
       - name: basic_ad_actions          # purchase counts per ad per day
+        loaded_at_field: _fivetran_synced
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 48, period: hour}
       - name: basic_ad_action_values    # purchase revenue per ad per day (sync it in Fivetran if missing)
       - name: ad_history
       - name: campaign_history
