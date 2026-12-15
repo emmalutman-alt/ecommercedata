@@ -16,6 +16,9 @@ vars:
   gsheet_ads__amazon_ads_account_id: 'amazon_ads_account'
   gsheet_ads__amazon_ads_account_name: 'Amazon Ads'
   gsheet_ads__deduplicate: true
+  # Facebook action types counted as purchases (conversions) and purchase revenue (conversions_value).
+  # offsite_conversion.fb_pixel_purchase = Meta Pixel purchases. Don't also add 'purchase': it double-counts.
+  facebook_ads__purchase_action_types: ['offsite_conversion.fb_pixel_purchase']
   # store_key ad_spend_fact assigns to each sheet-upload platform (sheet uploads carry no store); matches the source schema name
   ad_spend__tiktok_ads_store_key: tiktokads
   ad_spend__amazon_ads_store_key: amazonads

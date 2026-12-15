@@ -8,6 +8,8 @@ sources:
     schema: facebookads
     tables:
       - name: basic_ad
+      - name: basic_ad_actions          # purchase counts per ad per day
+      - name: basic_ad_action_values    # purchase revenue per ad per day (sync it in Fivetran if missing)
       - name: ad_history
       - name: campaign_history
 
@@ -32,6 +34,8 @@ sources:
       - name: shopify_order_url_tag
       - name: shopify_transaction
       - name: facebook_ads_basic_ad
+      - name: facebook_ads_basic_ad_actions
+      - name: facebook_ads_basic_ad_action_values
       - name: facebook_ads_ad_history
       - name: facebook_ads_campaign_history
       - name: google_ads_campaign_stats
