@@ -5,13 +5,6 @@ with spend as (
         spend, impressions, clicks, conversions, conversions_value
     from {{ ref('stg_facebook_ads__spend') }}
 
-    union all
-
-    select
-        spend_date, store_key, platform, channel, account_id, campaign_id, campaign_name,
-        spend, impressions, clicks, conversions, conversions_value
-    from {{ ref('stg_google_ads__spend') }}
-
     {% if var('include_store2data', true) %}
 
     union all
