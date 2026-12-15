@@ -16,7 +16,7 @@ campaigns as (
 
 select
     b.date::date                    as spend_date,
-    'shopify2'                      as store_key,
+    'shopify'                       as store_key,
     'Facebook Ads'                  as platform,
     'Paid Social'                   as channel,
     {{ to_id('b.account_id') }}     as account_id,
