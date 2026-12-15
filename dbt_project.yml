@@ -1,4 +1,7 @@
 vars:
+  # fivetran/shopify package: read the GraphQL connector tables in the 'shopify' schema (default is rest)
+  shopify_api: graphql
+  shopify_schema: shopify
   gsheet_ads__tiktok_ads_schema: tiktokads
   gsheet_ads__tiktok_ads_table: tiktok_ads
   gsheet_ads__amazon_ads_schema: amazonads
