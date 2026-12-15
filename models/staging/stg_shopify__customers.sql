@@ -8,5 +8,5 @@ select
     created_at::timestamptz       as customer_created_at,
     email_marketing_consent_state as email_marketing_state,
     state                         as account_state
-from {{ source('shopify', 'customer') }}
+from {{ source('shopify_raw', 'customer') }}
 where not coalesce(_fivetran_deleted, false)
