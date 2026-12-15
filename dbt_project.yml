@@ -1,4 +1,6 @@
 vars:
+  shopify_api: graphql        # must be lowercase; default is rest
+  shopify_schema: shopify     # the schema holding your Shopify GraphQL tables
   gsheet_ads__tiktok_ads_schema: tiktokads
   gsheet_ads__tiktok_ads_table: tiktok_ads
   gsheet_ads__amazon_ads_schema: amazonads
