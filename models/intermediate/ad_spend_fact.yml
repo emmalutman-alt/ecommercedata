@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: ad_spend_fact
+    description: >
+      Daily ad spend, clicks, impressions, conversions and conversion value by
+      store, platform, channel, account and campaign, across every ad platform.
+    columns:
+      - name: spend_key
+        description: One row per day, store, platform, account and campaign.
+        data_tests:
+          - unique        # a repeat means a source was loaded or unioned twice
+          - not_null
+      - name: spend_date
+        data_tests:
+          - not_null
+      - name: platform
+        data_tests:
+          - not_null

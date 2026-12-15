@@ -9,18 +9,27 @@ sources:
     tables:
       - name: tiktok_ads
         identifier: "{{ var('gsheet_ads__tiktok_ads_table', 'tiktok_ads') }}"
+        loaded_at_field: _fivetran_synced
+        freshness:                      # sheets are updated by hand: warn only, after a week
+          warn_after: {count: 7, period: day}
 
   - name: gsheet_amazon_ads
     schema: "{{ var('gsheet_ads__amazon_ads_schema', 'amazonads') }}"
     tables:
       - name: amazon_ads
         identifier: "{{ var('gsheet_ads__amazon_ads_table', 'amazon_ads') }}"
+        loaded_at_field: _fivetran_synced
+        freshness:                      # sheets are updated by hand: warn only, after a week
+          warn_after: {count: 7, period: day}
 
   - name: gsheet_microsoft_ads
     schema: "{{ var('gsheet_ads__microsoft_ads_schema', 'microsoftads') }}"
     tables:
       - name: microsoft_ads
         identifier: "{{ var('gsheet_ads__microsoft_ads_table', 'microsoft_ads') }}"
+        loaded_at_field: _fivetran_synced
+        freshness:                      # sheets are updated by hand: warn only, after a week
+          warn_after: {count: 7, period: day}
 
   - name: gsheet_google_ads
     schema: "{{ var('gsheet_ads__google_ads_schema', 'googleadsdata') }}"
