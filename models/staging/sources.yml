@@ -32,6 +32,8 @@ sources:
       - name: shopify_order_url_tag
       - name: shopify_transaction
       - name: facebook_ads_basic_ad
+      - name: facebook_ads_basic_ad_actions
+      - name: facebook_ads_basic_ad_action_values
       - name: facebook_ads_ad_history
       - name: facebook_ads_campaign_history
       - name: google_ads_campaign_stats
