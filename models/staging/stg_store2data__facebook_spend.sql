@@ -12,46 +12,45 @@ campaigns as (
         name              as campaign_name,
         row_number() over (partition by {{ to_id('id') }} order by {{ to_ts('updated_time') }} desc nulls last) as rn
     from {{ source('store2data', 'facebook_ads_campaign_history') }}
-)
+),
 
--- Purchase conversions and their value live in separate action tables (one row per ad x day x
--- action_type), so pre-aggregate them to ad x day before joining to avoid fanning out spend.
-purchases as (
+-- one row per ad per day, so joining purchases below cannot multiply spend
+daily as (
     select
-        {{ to_id('ad_id') }}       as ad_id,
-        {{ to_date('date') }}      as spend_date,
-        sum({{ to_num('value') }}) as conversions
-    from {{ source('store2data', 'facebook_ads_basic_ad_actions') }}
-    where action_type = 'offsite_conversion.fb_pixel_purchase'
-    group by 1, 2
+        {{ to_date('b.date') }}                    as spend_date,
+        {{ to_id('b.account_id') }}                as account_id,
+        {{ to_id('b.ad_id') }}                     as ad_id,
+        sum({{ to_num('b.spend') }})               as spend,
+        sum({{ to_num('b.impressions') }})         as impressions,
+        sum({{ to_num('b.inline_link_clicks') }})  as clicks
+    from {{ source('store2data', 'facebook_ads_basic_ad') }} b
+    group by 1, 2, 3
+),
+
+purchases as (
+    {{ facebook_ads_purchases(source('store2data', 'facebook_ads_basic_ad_actions'), 'conversions') }}
 ),
 
 purchase_values as (
-    select
-        {{ to_id('ad_id') }}       as ad_id,
-        {{ to_date('date') }}      as spend_date,
-        sum({{ to_num('value') }}) as conversions_value
-    from {{ source('store2data', 'facebook_ads_basic_ad_action_values') }}
-    where action_type = 'offsite_conversion.fb_pixel_purchase'
-    group by 1, 2
+    {{ facebook_ads_purchases(source('store2data', 'facebook_ads_basic_ad_action_values'), 'conversions_value') }}
 )
 
 select
-    {{ to_date('b.date') }}                        as spend_date,
+    d.spend_date,
     'store2data'                                   as store_key,
     'Facebook Ads'                                 as platform,
     'Paid Social'                                  as channel,
-    {{ to_id('b.account_id') }}                    as account_id,
+    d.account_id,
     a.campaign_id,
     c.campaign_name,
-    sum({{ to_num('b.spend') }})                   as spend,
-    sum({{ to_num('b.impressions') }})             as impressions,
-    sum({{ to_num('b.inline_link_clicks') }})      as clicks,
-    sum(p.conversions)                             as conversions,
-    sum(pv.conversions_value)                      as conversions_value
-from {{ source('store2data', 'facebook_ads_basic_ad') }} b
-left join ads a       on a.ad_id = {{ to_id('b.ad_id') }} and a.rn = 1
-left join campaigns c on c.campaign_id = a.campaign_id and c.rn = 1
-left join purchases p        on p.ad_id = {{ to_id('b.ad_id') }} and p.spend_date = {{ to_date('b.date') }}
-left join purchase_values pv on pv.ad_id = {{ to_id('b.ad_id') }} and pv.spend_date = {{ to_date('b.date') }}
+    sum(d.spend)                       as spend,
+    sum(d.impressions)                 as impressions,
+    sum(d.clicks)                      as clicks,
+    sum(p.conversions)::numeric        as conversions,
+    sum(v.conversions_value)::numeric  as conversions_value
+from daily d
+left join ads a              on a.ad_id = d.ad_id and a.rn = 1
+left join campaigns c        on c.campaign_id = a.campaign_id and c.rn = 1
+left join purchases p        on p.ad_id = d.ad_id and p.date_day = d.spend_date
+left join purchase_values v  on v.ad_id = d.ad_id and v.date_day = d.spend_date
 group by 1, 2, 3, 4, 5, 6, 7
